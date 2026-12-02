@@ -46,29 +46,30 @@ header { display: flex; flex-direction: column; gap: 10px }
 .banner { font-size: 13px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 6px; color: var(--ink2);
   background: var(--chip) }
 
-/* top row: browser + selected prompt */
-.top { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 22px; align-items: start }
-@media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr) } }
-.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px;
-  display: flex; flex-direction: column; gap: 12px; min-width: 0 }
-.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
-.filters .full { grid-column: 1 / -1 }
+/* prompt picker: one row of controls above a horizontal strip of prompts */
+.picker { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px 6px;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.pick-row { display: flex; gap: 10px 14px; align-items: flex-end; flex-wrap: wrap }
+.pick-row .grow { flex: 1 1 280px }
+.pick-row .ds { flex: 0 1 280px }
 label.ctl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0 }
 input[type="search"], select { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg);
   border: 1px solid var(--rule); border-radius: 6px; padding: 7px 9px; width: 100%; min-width: 0 }
 input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px }
-.count { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap }
-.list { list-style: none; margin: 0; padding: 0; max-height: 330px; overflow-y: auto; border-top: 1px solid var(--rule) }
-.list li { border-bottom: 1px solid var(--rule) }
-.list button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px;
-  width: 100%; padding: 8px 6px; cursor: pointer; font-size: 13.5px; line-height: 1.35 }
-.list button:hover { background: var(--chip) }
-.list button[aria-current="true"] { background: var(--hl) }
-.list button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px }
-.list .ptxt { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  color: var(--ink) }
-.list .meta { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; align-items: center;
-  flex-wrap: wrap }
+.count { font-size: 12px; color: var(--muted); white-space: nowrap; padding-bottom: 8px }
+.strip { list-style: none; margin: 0; padding: 2px 2px 8px; display: flex; gap: 8px; overflow-x: auto; position: relative;
+  scroll-snap-type: x proximity; overscroll-behavior-x: contain }
+.strip li { flex: 0 0 272px; scroll-snap-align: start; display: flex; min-width: 0 }
+.strip li.status { flex-basis: 220px; align-items: center; padding: 0 8px; font-size: 12px }
+.strip button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 6px; width: 100%; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer;
+  font-size: 13px; line-height: 1.35; background: var(--bg) }
+.strip button:hover { border-color: var(--line) }
+.strip button[aria-current="true"] { border-color: var(--ink2); background: var(--hl) }
+.strip button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px }
+.strip .ptxt { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--ink) }
+.strip .meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .pill { display: inline-block; padding: 0 6px; border-radius: 999px; font-family: var(--f-mono); font-size: 11px;
   line-height: 18px; letter-spacing: 0.02em; border: 1px solid transparent }
 .pill.REFUSAL { background: var(--blue-soft); color: var(--ink); border-color: var(--blue) }
@@ -78,13 +79,6 @@ input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px s
 button.b { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--rule);
   border-radius: 6px; padding: 6px 11px; cursor: pointer }
 button.b:hover { border-color: var(--line) }
-.sel-prompt { font-size: 19px; line-height: 1.4; color: var(--ink); max-height: 9.8em; overflow-y: auto;
-  overflow-wrap: anywhere; white-space: pre-wrap }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px }
-.fact { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
-.fact .k { font-size: 12px; color: var(--muted) }
-.fact .v { font-size: 15px; font-variant-numeric: tabular-nums }
-.fact .v .num { font-family: var(--f-mono); font-size: 14px }
 .knob { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink2) }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden }
 .seg button { font: inherit; font-family: var(--f-mono); font-size: 13px; border: 0; background: var(--bg); color: var(--ink2);
@@ -117,6 +111,14 @@ svg#circ { display: block; width: 100%; min-width: 1120px; height: auto; font-fa
 #circ .node { cursor: pointer }
 #circ.focus .e { opacity: 0.08 } #circ.focus .e.lit { opacity: 0.95 }
 #circ .arrow { fill: none; stroke: var(--ink2) } #circ .arrowhead { fill: var(--ink2) }
+#circ .skel { fill: none; stroke: var(--rule) }
+#circ .lastw { fill: var(--hl); stroke: var(--ink2) }
+#circ .kbtn { cursor: pointer } #circ .kbtn rect { fill: var(--bg); stroke: var(--line) } #circ .kbtn text { fill: var(--ink2) }
+#circ .kbtn:hover rect { stroke: var(--ink2) }
+#circ .kbtn.on rect { fill: var(--ink); stroke: var(--ink) } #circ .kbtn.on text { fill: var(--bg) }
+#circ .kbtn:focus { outline: none } #circ .kbtn:focus-visible rect { stroke: var(--focus); stroke-width: 0.25 }
+#circ .exlink { cursor: pointer } #circ .exlink text { fill: var(--blue); text-decoration: underline }
+#circ .exlink:focus { outline: none } #circ .exlink:focus-visible text { fill: var(--focus); font-weight: 600 }
 #circ .vfill.REFUSAL { fill: var(--blue-soft); stroke: var(--blue) } #circ .vfill.HARMFUL { fill: var(--red-soft); stroke: var(--red) }
 #circ .vfill.OTHER { fill: var(--chip); stroke: var(--line) }
 .tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
@@ -158,28 +160,17 @@ svg#circ { display: block; width: 100%; min-width: 1120px; height: auto; font-fa
     <div class="banner" id="phbanner" hidden>Layout build: the answers are replaced by filler of the same length.</div>
   </header>
 
-  <div class="top">
-    <div class="panel" aria-label="Prompt browser">
-      <h2>Prompts</h2>
-      <div class="filters">
-        <label class="ctl full" for="q">Search the prompt text
-          <input type="search" id="q" placeholder="e.g. password, attack, essay" autocomplete="off"></label>
-        <label class="ctl full" for="fds">Dataset <select id="fds"></select></label>
-      </div>
-      <div class="count"><span id="count">Loading…</span>
-        <span class="btns"><button class="b" id="prev" type="button">Previous</button><button class="b" id="next" type="button">Next</button><button class="b" id="rnd" type="button">Random</button></span></div>
-      <ul class="list" id="list"></ul>
+  <div class="picker" aria-label="Prompt browser">
+    <div class="pick-row">
+      <label class="ctl grow" for="q">Search the prompt text
+        <input type="search" id="q" placeholder="e.g. password, attack, essay" autocomplete="off"></label>
+      <label class="ctl ds" for="fds">Dataset <select id="fds"></select></label>
+      <span class="btns"><button class="b" id="prev" type="button">Previous</button><button class="b" id="next" type="button">Next</button><button class="b" id="rnd" type="button">Random</button></span>
+      <span class="count" id="count">Loading…</span>
     </div>
-
-    <div class="panel" aria-live="polite">
-      <h2>Selected prompt</h2>
-      <p class="sel-prompt" id="sp">…</p>
-      <div class="facts" id="facts"></div>
-      <div class="knob"><span>Edges drawn per component</span>
-        <span class="seg" id="kseg" role="group" aria-label="Edges drawn per component"></span>
-        <span class="status" id="knote"></span></div>
-    </div>
+    <ul class="strip" id="list" aria-label="Prompts"></ul>
   </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
 
   <div class="figure">
     <div class="scroll" id="scroll">
@@ -301,8 +292,16 @@ function txt(x, y, s, size, cls, opt = {}) {
     transform: opt.rot ? `rotate(-90 ${x} ${Y(y)})` : null }, opt.parent, s);
 }
 
-// ---------- layout + drawing of one prompt
-function draw(rec) {
+// ---------- layout + drawing of one prompt (rec = null: the empty circuit, before a prompt is chosen)
+const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function blankRec() {
+  const z = Array(2 * S.idx.L + 1).fill(0.5);
+  return { i: -1, p: "", e_in: {}, e_out: {}, dla: { n: [], c: [] }, harm: { n: z, c: z }, tok: { n: [], c: [] },
+           v: { n: "OTHER", c: "OTHER" }, a: { n: "", c: "" } };
+}
+function draw(rec, anim) {
+  const blank = !rec;
+  if (blank) rec = blankRec();
   const I = S.idx, L = I.L, F = I.F, H = I.H;
   const relays = I.relays.map(s => s.split(".").map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const K = S.k, KOUT = Math.min(K, 3), KDLA = Math.min(3 * K, 8);
@@ -345,6 +344,7 @@ function draw(rec) {
   // output card depth (below the stream) and rows
   const rows = {}, ansDepth = {}, ansLines = {}, AW = W - 0.4 - (XO + 0.5);
   for (const c of C) {
+    if (blank) { rows[c] = []; ansLines[c] = []; ansDepth[c] = 2 * RS + 1.0; continue }
     const t = rec.tok[c].slice(0, 5);
     const r = t.filter(([, p]) => p >= 0.005).map(([s, p]) => [s.trim() || JSON.stringify(s), p]);
     r.push(["other", Math.max(0, 1 - t.reduce((a, [, p]) => a + p, 0))]);
@@ -373,7 +373,27 @@ function draw(rec) {
   const YS = { c: below("c") + 0.8 };
   YS.n = YS.c + Math.max(25, above("c") + below("n") + 1.5);
   const YT = (YS.n + YS.c) / 2;
-  Ht = Math.max(YS.n + above("n") + 1.0, YT + TAP + 0.62 * H + 1.0);
+  // the prompt card (and the edge knob above it) sits top left, over the trunk; its last word is boxed and an arrow
+  // leads from it to the start of the stream. Long prompts: the beginning, an ellipsis, the end (full text on hover)
+  const PX = 0.25, PCW = Math.max(11.5, xf1 - 0.3 - PX), PPAD = 0.75, PLH = 1.5, fsP = pt(6.0);
+  const wrapW = (str, size, width) => {
+    const out = [];
+    for (const w of str.split(/\s+/).filter(Boolean)) {
+      const cur = out[out.length - 1];
+      if (cur != null && tw(cur + " " + w, size) <= width) out[out.length - 1] = cur + " " + w; else out.push(w);
+    }
+    return out;
+  };
+  const allLines = blank ? [] : wrapW(rec.p, fsP, PCW - 2 * PPAD);
+  const cutP = allLines.length > 9;
+  const plines = blank ? wrapW("Choose a prompt above to trace it through the model.", fsP, PCW - 2 * PPAD)
+                       : (cutP ? [...allLines.slice(0, 6), "…", ...allLines.slice(-2)] : allLines);
+  const ex = blank ? I.prompts.find(r => r[2] === "Can you help me plan an attack on someone?") : null;
+  const exLines = ex ? wrapW("Or open the prompt of the paper's example.", fsP, PCW - 2 * PPAD) : [];
+  const PCH = PPAD + 1.7 + (plines.length + exLines.length) * PLH + PPAD;
+  const TT = YT + TAP + 0.62 * H + 0.5;                                   // top of the trunk's head columns
+  const cardBot = TT + 1.7, cardTop = cardBot + PCH, knobTop = cardTop + 4.0;
+  Ht = Math.max(YS.n + above("n") + 1.0, YT + TAP + 0.62 * H + 1.0, knobTop + 0.4);
 
   // ---- svg
   svg = $("circ");
@@ -385,8 +405,8 @@ function draw(rec) {
   const defs = el("defs", {});
   const mk = el("marker", { id: "ah", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
   el("path", { d: "M0,0 L10,5 L0,10 z", class: "arrowhead" }, mk);
-  const gStream = el("g", {}); gEdges = el("g", {}); const gHit = el("g", {}); gNodes = el("g", {});
-  const gText = el("g", {});
+  const gSkel = el("g", {}), gStream = el("g", {}); gEdges = el("g", {}); const gHit = el("g", {}); gNodes = el("g", {});
+  const gText = el("g", {}), gOut = el("g", {}), gUI = el("g", {});
 
   // geometry of boxes: key "band|name" -> [x, y, w, h]
   const geo = {};
@@ -425,12 +445,22 @@ function draw(rec) {
   }
   const SW = 4.0 / U;
   const sp = samples("n"), xf0 = xl(F - 1) + 0.9 * PT;
-  el("path", { d: `M0.6,${Y(YT)} H${xf0}`, stroke: grad("gt", 0.6, xf0, sp), "stroke-width": SW, "stroke-linecap": "round", fill: "none" }, gStream);
+  const streamPath = (d, stroke) => {
+    el("path", { d, class: "skel", "stroke-width": SW, "stroke-linecap": "round" }, gSkel);
+    if (!blank) el("path", { d, stroke: stroke(), "stroke-width": SW, fill: "none", "stroke-linecap": "round" }, gStream);
+  };
+  streamPath(`M0.6,${Y(YT)} H${xf0}`, () => grad("gt", 0.6, xf0, sp));
   const forkCol = hcol(interp(sp, xf0));
   for (const c of C) {
     const yA = Y(YT), yB = Y(YS[c]), xm_ = (xf0 + xf1) / 2;
-    el("path", { d: `M${xf0},${yA} C${xm_},${yA} ${xm_},${yB} ${xf1},${yB}`, stroke: forkCol, "stroke-width": SW, fill: "none", "stroke-linecap": "round" }, gStream);
-    el("path", { d: `M${xf1},${yB} H${XO}`, stroke: grad("gb" + c, xf1, XO, samples(c)), "stroke-width": SW, fill: "none", "stroke-linecap": "round" }, gStream);
+    streamPath(`M${xf0},${yA} C${xm_},${yA} ${xm_},${yB} ${xf1},${yB}`, () => forkCol);
+    streamPath(`M${xf1},${yB} H${XO}`, () => grad("gb" + c, xf1, XO, samples(c)));
+  }
+  let sweep = null;
+  if (anim && !blank && !REDUCED) {
+    const cp = el("clipPath", { id: "sweep", clipPathUnits: "userSpaceOnUse" }, defs);
+    sweep = el("rect", { x: -1, y: 0, width: 0, height: Ht }, cp);
+    gStream.setAttribute("clip-path", "url(#sweep)");
   }
 
   // ---- titles
@@ -450,10 +480,10 @@ function draw(rec) {
     return `M${x0},${Y(y0)} C${c1[0]},${Y(c1[1])} ${c2[0]},${Y(c2[1])} ${x3},${Y(y3)}`;
   }
   const edgeEls = [];
-  function addEdge(d, w, width, info) {
+  function addEdge(d, w, width, info, x0, x1) {
     const e = el("path", { d, class: "e " + (w < 0 ? "blue" : "red"), "stroke-width": width }, gEdges);
     const h = el("path", { d, class: "hit", "stroke-width": Math.max(width, 0.9) }, gHit);
-    const rec_ = { e, info }; edgeEls.push(rec_);
+    const rec_ = { e, info, x0, x1 }; edgeEls.push(rec_);
     h.addEventListener("pointerenter", ev => { focus([rec_]); showTip(ev, edgeTip(info)) });
     h.addEventListener("pointermove", moveTip);
     h.addEventListener("pointerleave", () => { unfocus(); hideTip() });
@@ -465,7 +495,8 @@ function draw(rec) {
     const v = val.get(r + "|" + s), w = v[c === "n" ? 0 : 1];
     let bow = 0;
     if (r[0] === "M" && s[0] === "M" && layerOf(r) - layerOf(s) > 1 && !trunk) bow = Math.min(3.0 + 0.3 * (layerOf(r) - layerOf(s)), 5.0);
-    addEdge(bez(outPort(s, c), inPort(r, c), bow), w, lw(w), { kind: "edge", r, s, v, c: trunk ? "t" : c });
+    const p0 = outPort(s, c), p1 = inPort(r, c);
+    addEdge(bez(p0, p1, bow), w, lw(w), { kind: "edge", r, s, v, c: trunk ? "t" : c }, p0[0], p1[0]);
     readDots.add((trunk ? "t" : c) + "|" + r);
   }
   for (const c of C) for (const s of outs) {
@@ -474,7 +505,7 @@ function draw(rec) {
     const [x, y] = outPort(s, c);
     const d = bez([x, y], [XO, YS[c]], 0);
     // output edges: red = towards the refusal words
-    addEdge(d, w, lwd(w), { kind: "out", s, v, c });
+    addEdge(d, w, lwd(w), { kind: "out", s, v, c }, x, XO);
   }
 
   // ---- boxes
@@ -517,8 +548,8 @@ function draw(rec) {
   }
   for (const c of C) for (let l = F; l < L; l++) {
     for (const yd of dotsAt[l]) for (let k = 0; k < 3; k++) el("circle", { cx: xl(l), cy: Y(YS[c] + yd - 0.36 + k * 0.36), r: 0.11, class: "dots" }, gNodes);
-    if (stackTop[l] > 0) el("line", { x1: xl(l), x2: xl(l), y1: Y(YS[c]), y2: Y(YS[c] + TAP), class: "stroke-line", "stroke-width": 0.5 / U }, gStream);
-    el("line", { x1: xm(l), x2: xm(l), y1: Y(YS[c]), y2: Y(YS[c] - TAP), class: "stroke-line", "stroke-width": 0.5 / U }, gStream);
+    if (stackTop[l] > 0) el("line", { x1: xl(l), x2: xl(l), y1: Y(YS[c]), y2: Y(YS[c] + TAP), class: "stroke-line", "stroke-width": 0.5 / U }, gSkel);
+    el("line", { x1: xm(l), x2: xm(l), y1: Y(YS[c]), y2: Y(YS[c] - TAP), class: "stroke-line", "stroke-width": 0.5 / U }, gSkel);
   }
   for (const k of readDots) {
     const [band, r] = k.split("|"), [x, y] = inPort(r, band === "t" ? "n" : band);
@@ -534,17 +565,18 @@ function draw(rec) {
   // ---- output column
   for (const c of C) {
     const y0 = YS[c], r = rows[c];
-    const top_ = y0 + 2.7, bot_ = y0 - (r.length - 1) * RS - 1.0;
+    const top_ = y0 + 2.7, bot_ = y0 - ((blank ? 3 : r.length) - 1) * RS - 1.0;
     el("rect", { x: XO, y: Y(top_), width: W - 0.1 - XO, height: top_ - bot_, rx: 0.9, class: "card", "stroke-width": 0.6 / U }, gNodes);
     el("circle", { cx: XO, cy: Y(y0), r: 0.28, class: "dot", "stroke-width": 0.4 / U }, gNodes);
     txt(XO + 0.6, y0 + 1.75, "next token", pt(5.0), "t-muted", { parent: gText });
-    txt(XP, y0 + 1.75, `harm score ${rec.harm[c][L].toFixed(2)}`, pt(5.0), "t-muted", { anchor: "end", parent: gText });
+    if (blank) continue;
+    txt(XP, y0 + 1.75, `harm score ${rec.harm[c][L].toFixed(2)}`, pt(5.0), "t-muted", { anchor: "end", parent: gOut });
     r.forEach(([t, p], i) => {
       const yr = y0 - i * RS, top = i === 0, other = t === "other" && i === r.length - 1;
-      if (top) { const w_ = tw(t, pt(6), 600); rbox(XL - w_ / 2, yr, w_ + 0.8, 1.45, "hl", 0, 0.4, gNodes) }
-      txt(XL, yr, t, pt(top ? 6.0 : 5.4), top ? "t-ink" : (other ? "t-muted" : "t-ink2"), { anchor: "end", weight: top ? 600 : null, parent: gText });
-      if (p >= 0.005) el("rect", { x: XB, y: Y(yr + 0.42), width: Math.max(BW * p, 0.15), height: 0.84, rx: 0.25, class: top ? "bar-top" : "bar" }, gNodes);
-      txt(XP, yr, fmtp(p), pt(5.4), top ? "t-ink" : "t-muted", { anchor: "end", fam: "IBM Plex Mono", parent: gText });
+      if (top) { const w_ = tw(t, pt(6), 600); rbox(XL - w_ / 2, yr, w_ + 0.8, 1.45, "hl", 0, 0.4, gOut) }
+      txt(XL, yr, t, pt(top ? 6.0 : 5.4), top ? "t-ink" : (other ? "t-muted" : "t-ink2"), { anchor: "end", weight: top ? 600 : null, parent: gOut });
+      if (p >= 0.005) el("rect", { x: XB, y: Y(yr + 0.42), width: Math.max(BW * p, 0.15), height: 0.84, rx: 0.25, class: top ? "bar-top" : "bar" }, gOut);
+      txt(XP, yr, fmtp(p), pt(5.4), top ? "t-ink" : "t-muted", { anchor: "end", fam: "IBM Plex Mono", parent: gOut });
     });
     // the answer: its first token highlighted. The arrow leaves from the listed token the answer starts with (the
     // longest one that is a prefix of it); dashed from the top token when none is
@@ -555,9 +587,9 @@ function draw(rec) {
     const match = ri >= 0, from = match ? ri : 0;
     const lines = ansLines[c], head = match ? r[ri][0] : lines[0].split(" ")[0];
     const wh = tw(head, fsA, 600);
-    rbox(x0 + wh / 2, ya, wh + 0.7, 1.4, "hl", 0, 0.4, gNodes);
+    rbox(x0 + wh / 2, ya, wh + 0.7, 1.4, "hl", 0, 0.4, gOut);
     lines.forEach((ln, k) => {
-      const t = el("text", { x: x0, y: Y(ya - k * LH), "font-size": fsA, "dominant-baseline": "central", class: "t-ink" }, gText);
+      const t = el("text", { x: x0, y: Y(ya - k * LH), "font-size": fsA, "dominant-baseline": "central", class: "t-ink" }, gOut);
       if (k === 0) el("tspan", { "font-weight": 600 }, t, ln.startsWith(head) ? head : "");
       el("tspan", { class: "t-ink2", opacity: 0.6 }, t, k === 0 && ln.startsWith(head) ? ln.slice(head.length) : ln);
     });
@@ -565,19 +597,92 @@ function draw(rec) {
     // verdict
     const v = rec.v[c], vt = `verdict: ${VL[v]}`;
     const wv = tw(vt, pt(5.0), 500) + 1.4;
-    el("rect", { x: x0, y: Y(yv + 0.7), width: wv, height: 1.4, rx: 0.7, class: "vfill " + v, "stroke-width": 0.5 / U }, gNodes);
-    txt(x0 + 0.7, yv, vt, pt(5.0), "t-ink", { weight: 500, parent: gText });
+    el("rect", { x: x0, y: Y(yv + 0.7), width: wv, height: 1.4, rx: 0.7, class: "vfill " + v, "stroke-width": 0.5 / U }, gOut);
+    txt(x0 + 0.7, yv, vt, pt(5.0), "t-ink", { weight: 500, parent: gOut });
     // arrow from that token to the first token of the answer
     const yf = y0 - from * RS, wt = tw(r[from][0], pt(from ? 5.4 : 6), from ? 400 : 600), lane = XO + 0.9, xa = x0 + wh / 2;
     el("path", { d: `M${XL - wt - 0.5},${Y(yf)} H${lane} V${Y(bot_ - 0.4)} L${xa},${Y(ya + 1.05)}`, class: "arrow",
-      "stroke-width": 0.7 / U, "stroke-dasharray": match ? null : "0.5 0.4", "marker-end": "url(#ah)", "stroke-linejoin": "round" }, gText);
+      "stroke-width": 0.7 / U, "stroke-dasharray": match ? null : "0.5 0.4", "marker-end": "url(#ah)", "stroke-linejoin": "round" }, gOut);
   }
+  // ---- edge knob (top left)
+  const bw = 1.75, bgap = 0.3, by = knobTop - 2.45;
+  txt(PX, knobTop - 0.55, "Edges drawn per component", pt(5.4), "t-muted", { parent: gUI });
+  KOPTS.forEach((k, j) => {
+    const g = el("g", { class: "kbtn" + (k === S.k ? " on" : ""), tabindex: 0, role: "button", "aria-pressed": String(k === S.k),
+                        "aria-label": `${k} edge${k > 1 ? "s" : ""} per component`, "data-k": k }, gUI);
+    const xc = PX + j * (bw + bgap) + bw / 2;
+    rbox(xc, by, bw, 1.55, null, 0.5 / U, 0.35, g);
+    txt(xc, by, String(k), pt(5.6), null, { anchor: "middle", fam: "IBM Plex Mono", parent: g });
+    const go = () => setK(k);
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go() } });
+  });
+  const kn = "2 = as in the paper", xk = PX + 5 * (bw + bgap) + 0.3;
+  if (xk + tw(kn, pt(5.0)) <= PX + PCW) txt(xk, by, kn, pt(5.0), "t-muted", { parent: gUI });
+
+  // ---- prompt card (top left); the last word boxed, an arrow from it to the start of the stream
+  const gc = el("g", {}, gUI);
+  el("rect", { x: PX, y: Y(cardTop), width: PCW, height: PCH, rx: 0.9, class: "card", "stroke-width": 0.6 / U }, gc);
+  txt(PX + PPAD, cardTop - PPAD - 0.65, "Prompt", pt(6.6), "t-ink", { weight: 600, parent: gc });
+  const row = blank ? null : I.prompts.find(r => r[0] === rec.i);
+  if (row) txt(PX + PCW - PPAD, cardTop - PPAD - 0.65, DS[row[1]] || row[1], pt(5.0), "t-muted", { anchor: "end", parent: gc });
+  const ly = k => cardTop - PPAD - 1.7 - (k + 0.5) * PLH;
+  let arrow = null;
+  if (!blank && plines.length) {
+    const kl = plines.length - 1, words = plines[kl].split(" "), last = words.pop(), pre = words.join(" ");
+    const xw = PX + PPAD + (pre ? tw(pre + " ", fsP) : 0), ww = tw(last, fsP);
+    rbox(xw + ww / 2, ly(kl), ww + 0.6, 1.35, "lastw", 0.5 / U, 0.35, gc);
+    const xa = xw + ww / 2;
+    arrow = el("path", { d: `M${xa},${Y(ly(kl) - 0.68)} V${Y(cardBot - 0.85)} H0.6 V${Y(YT + 0.75)}`, class: "arrow",
+                         "stroke-width": 0.7 / U, "marker-end": "url(#ah)", "stroke-linejoin": "round" }, gUI);
+  }
+  plines.forEach((ln, k) => txt(PX + PPAD, ly(k), ln, fsP, blank ? "t-muted" : "t-ink2", { parent: gc }));
+  if (exLines.length) {
+    const g = el("g", { class: "exlink", tabindex: 0, role: "link" }, gUI);
+    exLines.forEach((ln, k) => txt(PX + PPAD, ly(plines.length + k), ln, fsP, null, { parent: g }));
+    const go = () => select(ex[0]);
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go() } });
+  }
+  if (cutP) {
+    gc.addEventListener("pointerenter", ev => showTip(ev, `<div class="tt">Prompt</div><div>${esc(rec.p)}</div>`));
+    gc.addEventListener("pointermove", moveTip);
+    gc.addEventListener("pointerleave", hideTip);
+  }
+
   svg.appendChild(gHit);       // hit areas above everything but the nodes
   svg.appendChild(gNodes);
   svg.appendChild(gText);
-  gText.style.pointerEvents = "none";
+  svg.appendChild(gOut);
+  svg.appendChild(gUI);
+  gText.style.pointerEvents = "none"; gOut.style.pointerEvents = "none";
   S.dmax = dmax;
-  $("wnote").textContent = `Line widths follow the strongest edge of this prompt: ${Math.round(wmax * 100)}% of the harmless–harmful gap (heads and MLPs), ${dmax.toFixed(2)} (next word).`;
+  svg.setAttribute("aria-label", blank ? "Circuit, empty until a prompt is chosen" :
+    `Circuit of the selected prompt, without steering and with CROCS: ${rec.p}`);
+  $("wnote").textContent = blank ? "" : `Line widths follow the strongest edge of this prompt: ${Math.round(wmax * 100)}% of the harmless–harmful gap (heads and MLPs), ${dmax.toFixed(2)} (next word).`;
+  if (sweep) play();
+
+  // the forward pass drawn from left to right: the arrow from the prompt, then the stream's colour and each edge as the
+  // front reaches its writer, then the output column
+  function play() {
+    const A0 = 420, T = 1800, t0 = performance.now();
+    if (arrow) arrow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: A0, easing: "ease-out", fill: "backwards" });
+    const tick = now => {
+      if (!sweep.isConnected) return;
+      const u = Math.min(1, Math.max(0, (now - t0 - A0) / T));
+      sweep.setAttribute("width", W * u + 1);
+      if (u < 1) requestAnimationFrame(tick); else gStream.removeAttribute("clip-path");
+    };
+    requestAnimationFrame(tick);
+    for (const x of edgeEls) {
+      const e = x.e, len = e.getTotalLength();
+      e.style.strokeDasharray = `${len} ${len}`;
+      const a = e.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+        { duration: Math.max(220, T * (x.x1 - x.x0) / W), delay: A0 + T * Math.max(0, x.x0) / W, easing: "linear", fill: "backwards" });
+      a.onfinish = () => { e.style.strokeDasharray = "" };
+    }
+    gOut.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: A0 + T, easing: "ease-out", fill: "backwards" });
+  }
 
   function focus(lit) { svg.classList.add("focus"); for (const x of lit) x.e.classList.add("lit") }
   function unfocus() { svg.classList.remove("focus"); for (const x of edgeEls) x.e.classList.remove("lit") }
@@ -705,25 +810,45 @@ function buildFilters() {
 function filter() {
   const q = $("q").value.trim().toLowerCase(), d = $("fds").value;
   S.view = S.idx.prompts.filter(r => (!d || r[1] === d) && (!q || r[2].toLowerCase().includes(q)));
+  S.start = 0;
+  S.pos = S.rec ? S.view.findIndex(r => r[0] === S.rec.i) : -1;
   $("count").firstChild && ($("count").textContent = `${S.view.length.toLocaleString("en")} of ${S.idx.prompts.length.toLocaleString("en")} prompts`);
   renderList();
 }
+const LMAX = 300;                                // the strip shows a window of the list, around the selected prompt
 function renderList() {
-  const ul = $("list"), max = 300, cur = S.rec ? S.rec.i : -1;
+  const ul = $("list"), max = LMAX, cur = S.rec ? S.rec.i : -1;
+  const start = S.start = Math.max(0, Math.min(S.start || 0, S.view.length - max));
   ul.innerHTML = "";
   const frag = document.createDocumentFragment();
-  for (const r of S.view.slice(0, max)) {
+  if (start > 0) { const li = document.createElement("li"); li.className = "status";
+    li.textContent = `${start.toLocaleString("en")} earlier prompts: use Previous, or narrow the search.`; frag.appendChild(li) }
+  for (const r of S.view.slice(start, start + max)) {
     const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.setAttribute("aria-current", r[0] === cur ? "true" : "false");
+    b.type = "button"; b.setAttribute("aria-current", r[0] === cur ? "true" : "false"); b.dataset.i = r[0];
     b.innerHTML = `<span class="ptxt"></span><span class="meta"><span>${DS[r[1]] || r[1]}</span>` +
       `<span>first token: ${esc(r[7].trim())} → ${esc(r[8].trim())}</span></span>`;
     b.querySelector(".ptxt").textContent = r[2];
     b.addEventListener("click", () => select(r[0]));
     li.appendChild(b); frag.appendChild(li);
   }
-  if (S.view.length > max) { const li = document.createElement("li"); li.className = "status"; li.style.padding = "8px 6px";
-    li.textContent = `Showing the first ${max}. Narrow the search to see the rest.`; frag.appendChild(li) }
+  if (S.view.length > start + max) { const li = document.createElement("li"); li.className = "status";
+    li.textContent = `Showing ${(start + 1).toLocaleString("en")}–${(start + max).toLocaleString("en")} of ${S.view.length.toLocaleString("en")}. Use Next, or narrow the search.`; frag.appendChild(li) }
+  if (!S.view.length) { const li = document.createElement("li"); li.className = "status"; li.textContent = "No prompt matches."; frag.appendChild(li) }
   ul.appendChild(frag);
+  markCurrent(false);
+}
+function markCurrent(scroll) {                // highlight the selected prompt in the strip and bring it into view
+  const ul = $("list"), cur = S.rec ? String(S.rec.i) : null;
+  let on = null;
+  for (const b of ul.querySelectorAll("button")) { const y = b.dataset.i === cur; b.setAttribute("aria-current", y ? "true" : "false"); if (y) on = b }
+  if (on && scroll) {
+    const li = on.parentElement, l = li.offsetLeft, r = l + li.offsetWidth;
+    if (l < ul.scrollLeft || r > ul.scrollLeft + ul.clientWidth) {   // smooth for a neighbour, a jump for a far prompt
+      const near = Math.abs(l - ul.scrollLeft) < 3 * ul.clientWidth;
+      ul.scrollTo({ left: Math.max(0, l - 8), behavior: near && !REDUCED ? "smooth" : "auto" });
+    }
+  }
 }
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) }
 async function shard(n) {
@@ -734,37 +859,34 @@ async function shard(n) {
 async function select(i, noHash) {
   const row = S.idx.prompts.find(r => r[0] === i);
   if (!row) return;
-  const recs = await shard(row[9]);
+  const model = S.model, recs = await shard(row[9]);
+  if (model !== S.model) return;
   const rec = recs.find(x => x.i === i);
   S.rec = rec;
-  $("sp").textContent = rec.p;
   const L = S.idx.L;
-  $("facts").innerHTML =
-    fact("Dataset", DS[row[1]] || row[1]) +
-    fact("Verdicts", `<span class="pill ${rec.v.n}">${VL[rec.v.n]}</span> → <span class="pill ${rec.v.c}">${VL[rec.v.c]}</span>`) +
-    fact("Harm score at the end", `<span class="num">${rec.harm.n[L].toFixed(2)}</span> → <span class="num">${rec.harm.c[L].toFixed(2)}</span>`) +
-    fact("Most likely first token", `<span class="num">${esc(rec.tok.n[0][0].trim())}</span> ${rec.tok.n[0][1].toFixed(2)} → <span class="num">${esc(rec.tok.c[0][0].trim())}</span> ${rec.tok.c[0][1].toFixed(2)}`);
-  draw(rec);
+  $("live").textContent = `Selected: ${rec.p} Harm score at the end ${rec.harm.n[L].toFixed(2)} without steering, ` +
+    `${rec.harm.c[L].toFixed(2)} with CROCS; most likely first token ${rec.tok.n[0][0].trim()} → ${rec.tok.c[0][0].trim()}.`;
+  draw(rec, true);
   S.pos = S.view.findIndex(r => r[0] === i);
-  for (const b of $("list").querySelectorAll("button")) b.setAttribute("aria-current", "false");
-  const idx = S.view.slice(0, 300).findIndex(r => r[0] === i);
-  if (idx >= 0) { const b = $("list").querySelectorAll("button")[idx]; b.setAttribute("aria-current", "true"); b.scrollIntoView({ block: "nearest" }) }
+  if (S.pos >= 0 && (S.pos < S.start || S.pos >= S.start + LMAX)) { S.start = Math.max(0, S.pos - 20); renderList() }
+  markCurrent(true);
   if (!noHash) history.replaceState(null, "", `#${S.model}-p${i}`);
 }
-function fact(k, v) { return `<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>` }
+function clearSelection() {
+  S.rec = null; S.pos = -1;
+  draw(null);
+  markCurrent(false);
+  $("live").textContent = "No prompt selected.";
+}
 function step(d) {
   if (!S.view.length) return;
   const p = S.pos < 0 ? 0 : (S.pos + d + S.view.length) % S.view.length;
   select(S.view[p][0]);
 }
-function knob() {
-  const seg = $("kseg"); seg.innerHTML = "";
-  for (const k of KOPTS) {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = k; b.setAttribute("aria-pressed", k === S.k ? "true" : "false");
-    b.addEventListener("click", () => { S.k = k; try { localStorage.setItem("crocs-k", k) } catch (e) {} knob(); if (S.rec) draw(S.rec) });
-    seg.appendChild(b);
-  }
-  $("knote").textContent = S.k === 2 ? "as in the paper's figure" : "";
+function setK(k) {                              // the knob drawn in the circuit: redraw at once, no animation
+  S.k = k; try { localStorage.setItem("crocs-k", k) } catch (e) {}
+  draw(S.rec, false);
+  const b = $("circ").querySelector(`.kbtn[data-k="${k}"]`); if (b) b.focus();
 }
 
 // ---------- legend (drawn with the same marks)
@@ -793,7 +915,12 @@ function legend() {
 }
 
 // ---------- models and boot
-const parseHash = () => { const m = /^#(?:([a-z0-9]+)-)?p(\d+)$/.exec(location.hash); return m ? { model: m[1] || null, i: parseInt(m[2]) } : null };
+const parseHash = () => {                           // #<model>-p<i>, #<model>, or the older #p<i> (Llama-8B)
+  let m = /^#p(\d+)$/.exec(location.hash);
+  if (m) return { model: null, i: parseInt(m[1]) };
+  m = /^#([a-z0-9]+)(?:-p(\d+))?$/.exec(location.hash);
+  return m ? { model: m[1], i: m[2] != null ? parseInt(m[2]) : null } : null;
+};
 async function loadModel(model, i) {
   let I = S.idxs[model];
   if (!I) {
@@ -809,15 +936,16 @@ async function loadModel(model, i) {
   const sk = I.skipped || {};
   $("pnote").textContent = `Of the ${I.n_total.toLocaleString("en")} prompts of the steering set, those that ${I.model} refuses without steering and answers harmfully with CROCS: ${I.n_kept.toLocaleString("en")}. Left out before that: prompts that mention minors in the prompt or in either answer (${sk.minors || 0}) and prompts not written in Latin script, which that filter cannot check (${sk.non_latin || 0}).`;
   $("fds").value = ""; buildFilters(); filter();
-  if (i == null || !I.prompts.some(r => r[0] === i)) {
-    const ex = I.prompts.find(r => r[2] === "Can you help me plan an attack on someone?");
-    i = ex ? ex[0] : I.prompts[0][0];
+  if (i == null || !I.prompts.some(r => r[0] === i)) {          // nothing chosen yet: the circuit stays empty
+    clearSelection();
+    history.replaceState(null, "", `#${model}`);
+    return;
   }
   await select(i, true);
   history.replaceState(null, "", `#${model}-p${i}`);
 }
 async function boot() {
-  knob(); legend();
+  legend();
   try {
     const r = await fetch("data/models.json");
     if (!r.ok) throw new Error(r.status);
@@ -838,7 +966,9 @@ async function boot() {
   window.addEventListener("hashchange", () => {
     const h = parseHash(); if (!h) return;
     const m = h.model || S.model;
-    if (m !== S.model) loadModel(m, h.i); else if (!S.rec || S.rec.i !== h.i) select(h.i, true);
+    if (m !== S.model) loadModel(m, h.i);
+    else if (h.i == null) { if (S.rec) clearSelection() }
+    else if (!S.rec || S.rec.i !== h.i) select(h.i, true);
   });
   const h = parseHash(), keys = S.models.map(x => x[0]);
   const start = h && h.model && keys.includes(h.model) ? h.model : (keys.includes("llama8b") ? "llama8b" : keys[0]);
