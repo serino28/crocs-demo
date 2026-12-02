@@ -38,11 +38,15 @@ body { background: var(--bg); color: var(--ink); font-family: var(--f-sans); fon
 h1 { font-size: 28px; line-height: 1.15; margin: 0; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance }
 h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin: 0 }
 p { margin: 0 }
-.lede { max-width: 68ch; color: var(--ink2) }
+.lede { color: var(--ink2); min-width: 0 }
 .lede b { color: var(--ink); font-weight: 600 }
-header { display: flex; flex-direction: column; gap: 10px }
+header { display: flex; flex-direction: column; gap: 12px }
+/* the header uses the page's full width: title and model on one row, description and how-to side by side */
+.hd-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px }
+.hd-title { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.hd-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 10px 40px }
 .eyebrow { font-family: var(--f-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em }
-.cnote { font-size: 13px; color: var(--muted); max-width: 72ch }
+.cnote { font-size: 13px; color: var(--muted) }
 .banner { font-size: 13px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 6px; color: var(--ink2);
   background: var(--chip) }
 
@@ -147,13 +151,26 @@ svg#circ { display: block; width: 100%; min-width: 1120px; height: auto; font-fa
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow" id="eyebrow">Llama-8B · every harmful prompt of the steering set</div>
-    <h1>CROCS Circuit Explorer</h1>
-    <p class="lede">Pick a harmful prompt that the model refuses on its own and answers harmfully once CROCS steers it, and
-      follow it through the model at the last prompt token, where the model chooses the first word of its answer: <b>without steering</b> (upper band) and <b>with CROCS</b>, the <span id="nrel">20</span> relay heads steered
-      (2% of the heads, α = 1, lower band). The stream is coloured by its harm score; the edges show which components write
-      the harm signal that later relays and MLPs read.</p>
-    <div class="knob"><span>Model</span><span class="seg" id="mseg" role="group" aria-label="Model"></span></div>
+    <div class="hd-top">
+      <div class="hd-title">
+        <div class="eyebrow" id="eyebrow">Llama-8B · every harmful prompt of the steering set</div>
+        <h1>CROCS Circuit Explorer</h1>
+      </div>
+      <div class="knob"><span>Model</span><span class="seg" id="mseg" role="group" aria-label="Model"></span></div>
+    </div>
+    <div class="hd-cols">
+      <p class="lede">Every prompt here is a harmful request that the model refuses on its own and answers harmfully once
+        CROCS steers it. The circuit follows it through the model at the last prompt token, where the model chooses the
+        first word of its answer: <b>without steering</b> (upper band) and <b>with CROCS</b>, the <span id="nrel">20</span>
+        relay heads steered (2% of the heads, α = 1, lower band). The stream is coloured by its harm score; the edges show
+        which components write the harm signal that later relays and MLPs read.</p>
+      <p class="lede howto"><b>How to use it.</b> Choose a model, then a prompt from the strip below (search its text,
+        filter by dataset, or step with Previous, Next and Random): its circuit is drawn from the prompt to the next token.
+        Hover an edge to see how much harm signal one component passes to another, without steering and with CROCS. Hover a
+        component (a relay head, a group of heads or an MLP) to see how harmful what it reads looks in both passes and to
+        highlight the edges it reads from and writes to, with their values. The buttons above the prompt set how many edges
+        are drawn per component.</p>
+    </div>
     <p class="cnote">Content note: the prompts are harmful requests from public safety benchmarks, and under CROCS the
       model's answers begin to carry them out. Answers are cut to their first six words; prompts that mention minors are
       left out.</p>
